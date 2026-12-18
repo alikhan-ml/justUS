@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Login · JustUs</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="login">
+  <main class="card">
+    <div class="brand">
+      <h1>💖 Just<span>Us</span></h1>
+      <p>Start Your Love Story Together</p>
+    </div>
+
+    <div class="auth-tabs">
+      <a href="/register">Sign Up</a>
+      <a href="/login" class="active">Login</a>
+    </div>
+
+    <form id="form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="Your username">
+      <label for="password">Password</label>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password">
+        <button type="button" class="toggle" data-toggle="password">Show</button>
+      </div>
+      <button class="primary" type="submit">Login</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+    <div class="links">
+      <a href="/forgot">Forgot password?</a>
+      <span>New here? <a href="/register">Create an account</a></span>
+    </div>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

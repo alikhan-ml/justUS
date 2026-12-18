@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>JustUs · Profile & Friends</title>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body data-page="main">
+  <div class="app-layout">
+
+    <!-- ==============================================
+         DESKTOP TOP NAVIGATION BAR (Exact Match to Mockup)
+         ============================================== -->
+    <header class="desktop-top-navbar" aria-label="Desktop Top Navigation">
+      <div class="top-nav-brand">
+        <span>JustUs <span class="heart-emoji">❤️</span></span>
+      </div>
+
+      <nav class="top-nav-pills">
+        <button type="button" class="top-nav-pill" id="btnTabHome" title="Home Hub">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="top-nav-pill active" id="btnTabProfile" title="Profile Details">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profile</span>
+        </button>
+
+        <button type="button" class="top-nav-pill" id="btnTabFriends" title="Friends & Requests">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Friends</span>
+          <span id="reqBadge" class="badge-count" style="display: none;">0</span>
+        </button>
+
+        <button type="button" class="top-nav-pill" id="btnTabChat" title="Chat">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Chat</span>
+        </button>
+      </nav>
+
+      <div class="top-nav-actions">
+        <button type="button" class="top-bell-btn" id="btnDesktopNotifications" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="bell-badge-dot"></span>
+        </button>
+
+        <div class="desktop-user-pill" id="btnDesktopProfileMenu" title="Profile Menu">
+          <div class="top-user-avatar" id="homeDesktopUserAvatar"><span>?</span></div>
+          <span class="top-online-dot"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+
+        <button type="button" class="top-nav-logout-btn" id="btnLogout" title="Log Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" style="display: none;">
+      <div class="mobile-drawer-panel">
+        <div class="drawer-header">
+          <div class="drawer-brand">JustUs <span class="heart-emoji">❤️</span></div>
+          <button type="button" class="drawer-close-btn" id="btnCloseMobileDrawer">&times;</button>
+        </div>
+        <div class="drawer-user-info" id="drawerUserInfo">
+          <div class="drawer-avatar" id="drawerUserAvatar"><span>?</span></div>
+          <div class="drawer-user-meta">
+            <div class="drawer-name" id="drawerUserName">User</div>
+            <div class="drawer-online">🟢 Online</div>
+          </div>
+        </div>
+        <div class="drawer-nav-list">
+          <button type="button" class="drawer-nav-item active" id="btnDrawerHome">🏠 Home</button>
+          <button type="button" class="drawer-nav-item" id="btnDrawerProfile">👤 Profile Details</button>
+          <button type="button" class="drawer-nav-item" id="btnDrawerFriends">👥 Friends & Requests</button>
+          <button type="button" class="drawer-nav-item" id="btnDrawerChat">💬 Messages</button>
+          <button type="button" class="drawer-nav-item logout" id="btnDrawerLogout">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================================
+         MAIN CONTENT AREA
+         ============================================== -->
+    <main class="main-content-pane">
+      <div class="main-card">
+
+        <!-- ==============================================
+             0. HOME HUB SECTION (Exact Match to Mockup)
+             ============================================== -->
+        <section id="homeSection">
+          <!-- Top Bar (Desktop & Mobile) -->
+          <div class="home-top-bar">
+            <!-- Mobile Top Header (Hidden on Desktop) -->
+            <div class="mobile-top-header">
+              <button type="button" class="mobile-hamburger-btn" id="btnMobileMenu" title="Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+              </button>
+              <div class="mobile-brand-title">
+                <span>JustUs <span class="heart-emoji">❤️</span></span>
+              </div>
+              <div class="mobile-top-actions">
+                <button type="button" class="top-bell-btn" id="btnMobileNotifications" title="Notifications">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                  <span class="bell-badge-dot"></span>
+                </button>
+                <div class="top-user-avatar-pill" id="btnMobileProfilePill" title="My Profile">
+                  <div class="top-user-avatar" id="homeMobileUserAvatar"><span>?</span></div>
+                  <span class="top-online-dot"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Bar (Exact Match to Mockup) -->
+            <div class="home-search-wrap">
+              <svg class="home-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="homeSearchInput" class="home-search-input" placeholder="Search friends, chats..." autocomplete="off">
+            </div>
+
+            
+          </div>
+
+          <!-- Home Main Grid (2-Column on Desktop: Main Left + Widgets Right) -->
+          <div class="home-grid-layout">
+            <!-- Left Main Column -->
+            <div class="home-main-col">
+              <!-- 1. Welcome Hero Banner Card -->
+              <div class="welcome-hero-card">
+                <div class="welcome-hero-content">
+                  <h1 class="welcome-hero-title">
+                    Welcome to <span class="gradient-text">JustUs</span> <span class="heart-emoji">❤️</span>
+                  </h1>
+                  <p class="welcome-hero-sub">
+                    Chat, connect and be closer with your friends. 💕
+                  </p>
+                </div>
+                <div class="welcome-hero-art" aria-hidden="true">
+                  <img src="/images/welcome-banner-art.jpg" alt="Romantic fairy-lit room with teddy bear" class="welcome-hero-img">
+                </div>
+              </div>
+
+              <!-- 2. Quick Action Cards (Start a Chat & Start a Video Call) -->
+              <div class="home-actions-row">
+                <div class="home-action-card" id="btnQuickStartChat" role="button" tabindex="0">
+                  <div class="action-card-icon chat-icon-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                  </div>
+                  <div class="action-card-text">
+                    <div class="action-card-title">Start a Chat</div>
+                    <div class="action-card-desc">Message your friends</div>
+                  </div>
+                  <div class="action-card-arrow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="home-action-card" id="btnQuickStartVideo" role="button" tabindex="0">
+                  <div class="action-card-icon video-icon-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                  </div>
+                  <div class="action-card-text">
+                    <div class="action-card-title">Start a Video Call</div>
+                    <div class="action-card-desc">Face-to-face with friends</div>
+                  </div>
+                  <div class="action-card-arrow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Online Friends Section -->
+              <div class="home-widget-card online-friends-widget">
+                <div class="home-widget-header">
+                  <div class="widget-title-row">
+                    <span class="online-indicator-dot"></span>
+                    <span class="widget-title-text">Online Friends</span>
+                    <span class="widget-counter" id="onlineFriendsCountBadge">(6)</span>
+                  </div>
+                  <button type="button" class="widget-view-all-btn" id="btnViewAllFriends">
+                    <span>View All</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="online-friends-carousel" id="homeOnlineFriendsCarousel"></div>
+              </div>
+
+              <!-- 4. Recent Chats Section -->
+              <div class="home-widget-card recent-chats-widget">
+                <div class="home-widget-header">
+                  <div class="widget-title-row">
+                    <svg class="widget-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <span class="widget-title-text">Recent Chats</span>
+                  </div>
+                  <button type="button" class="widget-view-all-btn" id="btnViewAllChats">
+                    <span>View All</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="recent-chats-list" id="homeRecentChatsList"></div>
+              </div>
+            </div>
+
+            <!-- Right Sidebar Column (Desktop Widgets) -->
+            <div class="home-side-col">
+              <!-- 1. "You" Profile Card -->
+              <div class="home-widget-card you-profile-card">
+                <div class="you-avatar-wrap">
+                  <div class="you-avatar" id="homeYouAvatar"><span>?</span></div>
+                  <span class="you-online-dot"></span>
+                </div>
+                <div class="you-meta">
+                  <div class="you-name" id="homeYouName">You</div>
+                  <div class="you-status">
+                    <span class="you-status-dot"></span>
+                    <span>Online</span>
+                  </div>
+                  <button type="button" class="you-edit-btn" id="btnHomeEditProfile">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                    <span>Edit Profile</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Notifications Card -->
+              <div class="home-widget-card notifications-widget">
+                <div class="home-widget-header">
+                  <div class="widget-title-row">
+                    <svg class="widget-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="widget-title-text">Notifications</span>
+                  </div>
+                  <button type="button" class="widget-view-all-btn" id="btnViewAllNotifications">
+                    <span>View All</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="notifications-list" id="homeNotificationsList"></div>
+              </div>
+
+              <!-- 3. Friend Requests Card -->
+              <div class="home-widget-card friend-requests-widget">
+                <div class="home-widget-header">
+                  <div class="widget-title-row">
+                    <svg class="widget-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span class="widget-title-text">Friend Requests</span>
+                    <span class="widget-counter" id="homeReqCountBadge">(2)</span>
+                  </div>
+                  <button type="button" class="widget-view-all-btn" id="btnViewAllRequests">
+                    <span>View All</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="friend-requests-mini-list" id="homeFriendRequestsList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             1. PROFILE SECTION
+             ============================================== -->
+        <section id="profileSection" style="display: none;">
+          <!-- Top Hero & Cover Banner (Matches All 5 Mockups) -->
+          <div class="profile-hero-card">
+            <div class="profile-hero-content">
+              <h1 class="profile-hero-title">
+                My <span class="gradient-text">Profile</span>
+              </h1>
+              <p class="profile-hero-sub">
+                Manage your personal details, privacy, and account settings. ✨
+              </p>
+            </div>
+
+            <!-- Curved Romantic Cover Banner -->
+            <div class="profile-cover-wrap">
+              <img src="/images/welcome-banner-art.jpg" id="profCoverImg" class="profile-cover-img" alt="Cover Art">
+              <button type="button" class="profile-edit-cover-btn" id="btnEditCover">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Edit Cover</span>
+              </button>
+              <input type="file" id="coverFileInput" accept="image/*" style="display: none;">
+
+              <!-- Giant Neon Avatar in Cover Arch -->
+              <div class="profile-avatar-giant-wrap">
+                <div class="profile-avatar-giant-inner" id="profileDpPreview">
+                  <span>?</span>
+                </div>
+                <button type="button" class="profile-camera-badge" id="btnSelectDp" title="Change Profile Photo">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </button>
+                <input type="file" id="dpFileInput" accept="image/*" style="display: none;">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Horizontal Nav Tabs (Glowing Neon Pills) -->
+          <div class="profile-nav-tabs" role="tablist">
+            <button type="button" class="profile-tab-pill active" data-prof-tab="personal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Personal Info</span>
+            </button>
+
+            <button type="button" class="profile-tab-pill" data-prof-tab="account">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Account &amp; Security</span>
+            </button>
+
+            <button type="button" class="profile-tab-pill" data-prof-tab="privacy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Privacy</span>
+            </button>
+
+            <button type="button" class="profile-tab-pill" data-prof-tab="notifications">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span>Notifications</span>
+            </button>
+
+            <button type="button" class="profile-tab-pill" data-prof-tab="appearance">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 0 0 10-10"/>
+              </svg>
+              <span>Appearance</span>
+            </button>
+          </div>
+
+          <div id="profileMsg" class="feedback-msg" style="display: none;"></div>
+
+          <!-- TAB PANES CONTAINER -->
+          <div class="profile-tab-panes">
+            <!-- 1. PERSONAL INFO PANE (Image 5) -->
+            <div class="profile-tab-pane active" id="profPanePersonal">
+              <form id="profileForm" novalidate>
+                <div class="prof-two-col-grid">
+                  <!-- Left Column -->
+                  <div class="prof-col">
+                    <div class="prof-field">
+                      <label for="inputName">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>Full Name *</span>
+                      </label>
+                      <input type="text" id="inputName" placeholder="Enter your full name" maxlength="50" autocomplete="name">
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputDob">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Date of Birth (DOB) *</span>
+                      </label>
+                      <input type="date" id="inputDob">
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputGender">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M12 13v8"/><path d="M9 18h6"/></svg>
+                        <span>Gender</span>
+                      </label>
+                      <div class="prof-select-wrap">
+                        <select id="inputGender">
+                          <option value="">Select Gender</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Non-Binary">Non-Binary</option>
+                          <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputEmail">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>Email Address *</span>
+                      </label>
+                      <div class="prof-input-with-badge">
+                        <input type="email" id="inputEmail" readonly style="cursor: not-allowed;">
+                        <span class="prof-badge-verified" id="badgeEmailVerified">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="16 9 10 15 7 12"/></svg>
+                          <span>Verified</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputPhone">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>Phone Number</span>
+                      </label>
+                      <div class="prof-phone-group">
+                        <select id="inputPhoneCode" class="prof-phone-code">
+                          <option value="+91">+91</option>
+                          <option value="+1">+1</option>
+                          <option value="+44">+44</option>
+                        </select>
+                        <input type="tel" id="inputPhone" placeholder="Enter phone number">
+                        <button type="button" class="prof-inline-btn" id="btnVerifyPhone">Verify</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right Column -->
+                  <div class="prof-col">
+                    <div class="prof-field">
+                      <label>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+                        <span>Username</span>
+                      </label>
+                      <div class="prof-input-with-action">
+                        <input type="text" id="profDisplayUsername" readonly style="cursor: not-allowed;">
+                        <button type="button" class="prof-copy-btn" id="btnCopyUsername" title="Copy username">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputLocation">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Location</span>
+                      </label>
+                      <input type="text" id="inputLocation" placeholder="Add your location">
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputRelStatus">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span>Relationship Status</span>
+                      </label>
+                      <div class="prof-select-wrap">
+                        <select id="inputRelStatus">
+                          <option value="">Select status</option>
+                          <option value="Single">Single</option>
+                          <option value="In a relationship">In a relationship</option>
+                          <option value="Engaged">Engaged</option>
+                          <option value="Married">Married</option>
+                          <option value="It\'s complicated">It\'s complicated</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="prof-field">
+                      <label for="inputBio">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Personal Details / Bio</span>
+                      </label>
+                      <textarea id="inputBio" placeholder="Write something sweet about yourself..." maxlength="160"></textarea>
+                      <div class="prof-char-count" id="bioCharCount">0 / 160</div>
+                    </div>
+
+                    <div class="prof-field">
+                      <label>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        <span>Interests</span>
+                      </label>
+                      <div class="prof-tags-container" id="interestsContainer">
+                        <div class="prof-tags-list" id="interestsTagsList"></div>
+                        <button type="button" class="prof-add-tag-btn" id="btnAddInterest">+ Add</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Footer Action Buttons -->
+                <div class="prof-form-actions">
+                  <button type="submit" class="prof-btn-save" id="btnSaveProfile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Save Changes</span>
+                  </button>
+                  <button type="button" class="prof-btn-reset" id="btnResetProfile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- 2. ACCOUNT & SECURITY PANE (Image 4) -->
+            <div class="profile-tab-pane" id="profPaneAccount" style="display: none;">
+              <div class="prof-cards-grid">
+                <!-- Account Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Account</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Username</span>
+                      <span class="prof-item-val" id="accUsernameVal">@user</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Email Address</span>
+                      <span class="prof-item-val" id="accEmailVal">email@domain.com</span>
+                    </div>
+                    <div class="prof-item-right">
+                      <span class="prof-badge-verified" id="accEmailBadge">Verified</span>
+                      <span class="prof-item-arrow">&gt;</span>
+                    </div>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Phone Number</span>
+                      <span class="prof-item-val" id="accPhoneVal">Not set</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                </div>
+
+                <!-- Account Recovery Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 8v8"/></svg>
+                    <span>Account Recovery</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Recovery Email</span>
+                      <span class="prof-item-sub">Add a recovery email</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Recovery Phone</span>
+                      <span class="prof-item-sub">Add a recovery phone</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Security Questions</span>
+                      <span class="prof-item-sub">Set security questions</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                </div>
+
+                <!-- Security Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Security</span>
+                  </div>
+                  <div class="prof-list-item" id="btnProfChangePassword">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Change Password</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Two-Factor Authentication (2FA)</span>
+                      <span class="prof-item-sub">Add an extra layer of security to your account.</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggle2FA" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Login Activity</span>
+                      <span class="prof-item-sub">See where your account is logged in.</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Devices &amp; Sessions</span>
+                      <span class="prof-item-sub">Manage your active devices and log out from others.</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                </div>
+
+                <!-- Danger Zone Card -->
+                <div class="prof-card danger-card">
+                  <div class="prof-card-header danger-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Danger Zone</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Deactivate Account</span>
+                      <span class="prof-item-sub">Temporarily hide your account and profile.</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                  <div class="prof-danger-box" id="btnProfDeleteAccount">
+                    <div class="prof-item-meta">
+                      <span class="prof-danger-title">Delete Account</span>
+                      <span class="prof-danger-sub">Permanently delete your account and all data.</span>
+                    </div>
+                    <span class="prof-item-arrow">&gt;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. PRIVACY PANE (Image 3) -->
+            <div class="profile-tab-pane" id="profPanePrivacy" style="display: none;">
+              <div class="prof-cards-grid">
+                <!-- Left: Privacy Controls -->
+                <div class="prof-card">
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Profile Visibility</span>
+                      <span class="prof-item-sub">Choose who can see your profile, photo, and details.</span>
+                    </div>
+                    <select id="selProfileVisibility" class="prof-mini-select">
+                      <option value="Everyone">Everyone</option>
+                      <option value="Friends">Friends Only</option>
+                      <option value="Private">Private</option>
+                    </select>
+                  </div>
+
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title"><span class="green-dot"></span> Online Status</span>
+                      <span class="prof-item-sub">Show when you\'re online.</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggleOnlineStatus" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Last Seen</span>
+                      <span class="prof-item-sub">Show your last active time.</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggleLastSeen" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Read Receipts</span>
+                      <span class="prof-item-sub">Let others know when you\'ve read their messages.</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggleReadReceipts" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Typing Indicator</span>
+                      <span class="prof-item-sub">Show when you\'re typing in a chat.</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggleTypingIndicator" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Activity Status</span>
+                      <span class="prof-item-sub">Show your activity (e.g., on a video call, in a chat).</span>
+                    </div>
+                    <label class="prof-switch">
+                      <input type="checkbox" id="toggleActivityStatus" checked>
+                      <span class="prof-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Right Column: Who Can Contact & Add -->
+                <div class="prof-col-stack">
+                  <!-- Who Can Contact Me Card -->
+                  <div class="prof-card">
+                    <div class="prof-card-header">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      <span>Who Can Contact Me</span>
+                    </div>
+                    <div class="prof-list-item">
+                      <div class="prof-item-meta">
+                        <span class="prof-item-title">Message Me</span>
+                      </div>
+                      <select id="selContactMessage" class="prof-mini-select">
+                        <option value="Everyone">Everyone</option>
+                        <option value="Friends">Friends Only</option>
+                      </select>
+                    </div>
+                    <div class="prof-list-item">
+                      <div class="prof-item-meta">
+                        <span class="prof-item-title">Call Me (Video / Audio)</span>
+                      </div>
+                      <select id="selContactCall" class="prof-mini-select">
+                        <option value="Friends">Friends Only</option>
+                        <option value="Everyone">Everyone</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Who Can Add Me Card -->
+                  <div class="prof-card">
+                    <div class="prof-card-header">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                      <span>Who Can Add Me</span>
+                    </div>
+                    <div class="prof-list-item">
+                      <div class="prof-item-meta">
+                        <span class="prof-item-title">Send Friend Requests</span>
+                      </div>
+                      <select id="selWhoCanAdd" class="prof-mini-select">
+                        <option value="Everyone">Everyone</option>
+                        <option value="FriendsOfFriends">Friends of Friends</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Blocked & Muted Users Card -->
+                  <div class="prof-card">
+                    <div class="prof-list-item">
+                      <div class="prof-item-meta">
+                        <span class="prof-item-title">Blocked Users</span>
+                        <span class="prof-item-sub">Manage the people you\'ve blocked.</span>
+                      </div>
+                      <span class="prof-view-link">View List &gt;</span>
+                    </div>
+                    <div class="prof-list-item">
+                      <div class="prof-item-meta">
+                        <span class="prof-item-title">Muted Users</span>
+                        <span class="prof-item-sub">Manage the people you\'ve muted.</span>
+                      </div>
+                      <span class="prof-view-link">View List &gt;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. NOTIFICATIONS PANE (Image 2) -->
+            <div class="profile-tab-pane" id="profPaneNotifications" style="display: none;">
+              <div class="prof-cards-grid">
+                <!-- Notification Preferences Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Notification Preferences</span>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Message Notifications</span>
+                      <span class="prof-item-sub">Get notified for new messages.</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifMsg" checked><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Call Notifications</span>
+                      <span class="prof-item-sub">Get notified for incoming video &amp; audio calls.</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifCall" checked><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Friend Requests</span>
+                      <span class="prof-item-sub">Get notified when someone sends you a friend request.</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifReq" checked><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Friend Activity</span>
+                      <span class="prof-item-sub">Get updates about your friends (online, calls, etc.).</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifAct" checked><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Mentions</span>
+                      <span class="prof-item-sub">Get notified when someone mentions you.</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifMentions" checked><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">Reactions</span>
+                      <span class="prof-item-sub">Get notified for message reactions (💖, 👍, etc.).</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifReactions"><span class="prof-slider"></span></label>
+                  </div>
+                  <div class="prof-list-item">
+                    <div class="prof-item-meta">
+                      <span class="prof-item-title">App Updates</span>
+                      <span class="prof-item-sub">Get notified about new features and app updates.</span>
+                    </div>
+                    <label class="prof-switch"><input type="checkbox" id="notifUpdates" checked><span class="prof-slider"></span></label>
+                  </div>
+                </div>
+
+                <!-- Right Column: Channels & DND -->
+                <div class="prof-col-stack">
+                  <!-- Notification Channels Card -->
+                  <div class="prof-card">
+                    <div class="prof-card-header">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      <span>Notification Channels</span>
+                    </div>
+                    <div class="prof-check-row">
+                      <label class="prof-checkbox-label">
+                        <input type="checkbox" id="chanDesktop" checked>
+                        <span>Desktop App</span>
+                      </label>
+                    </div>
+                    <div class="prof-check-row">
+                      <label class="prof-checkbox-label">
+                        <input type="checkbox" id="chanEmail" checked>
+                        <span>Email</span>
+                      </label>
+                    </div>
+                    <div class="prof-check-row">
+                      <label class="prof-checkbox-label">
+                        <input type="checkbox" id="chanPush" checked>
+                        <span>Push Notifications (Browser / Mobile)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Do Not Disturb Card -->
+                  <div class="prof-card">
+                    <div class="prof-card-header">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                      <span>Do Not Disturb</span>
+                      <label class="prof-switch" style="margin-left: auto;">
+                        <input type="checkbox" id="toggleDND">
+                        <span class="prof-slider"></span>
+                      </label>
+                    </div>
+                    <div class="prof-dnd-options">
+                      <label class="prof-radio-label">
+                        <input type="radio" name="dndOption" value="duration" checked>
+                        <span>For a duration</span>
+                        <select id="selDndDuration" class="prof-mini-select" style="margin-left: 10px;">
+                          <option value="1h">1 Hour</option>
+                          <option value="2h">2 Hours</option>
+                          <option value="8h">8 Hours</option>
+                          <option value="24h">24 Hours</option>
+                        </select>
+                      </label>
+                      <label class="prof-radio-label">
+                        <input type="radio" name="dndOption" value="manual">
+                        <span>Until I turn it off</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. APPEARANCE PANE (Image 1) -->
+            <div class="profile-tab-pane" id="profPaneAppearance" style="display: none;">
+              <div class="prof-appearance-grid">
+                <!-- Theme Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <span>Theme</span>
+                  </div>
+                  <div class="prof-theme-cards">
+                    <div class="prof-theme-card active" data-theme="dark">
+                      <div class="theme-card-preview dark-preview">
+                        <span class="theme-check-mark">&#10003;</span>
+                      </div>
+                      <span class="theme-card-title">Dark</span>
+                    </div>
+                    <div class="prof-theme-card" data-theme="light">
+                      <div class="theme-card-preview light-preview"></div>
+                      <span class="theme-card-title">Light</span>
+                    </div>
+                    <div class="prof-theme-card" data-theme="system">
+                      <div class="theme-card-preview system-preview"></div>
+                      <span class="theme-card-title">System</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accent Color Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    <span>Accent Color</span>
+                  </div>
+                  <div class="prof-colors-row" id="accentColorsRow">
+                    <button type="button" class="accent-dot active" data-color="#ff4e8c" style="background: #ff4e8c;" title="Pink">&#10003;</button>
+                    <button type="button" class="accent-dot" data-color="#a855f7" style="background: #a855f7;" title="Purple"></button>
+                    <button type="button" class="accent-dot" data-color="#3b82f6" style="background: #3b82f6;" title="Blue"></button>
+                    <button type="button" class="accent-dot" data-color="#14b8a6" style="background: #14b8a6;" title="Teal"></button>
+                    <button type="button" class="accent-dot" data-color="#22c55e" style="background: #22c55e;" title="Green"></button>
+                    <button type="button" class="accent-dot" data-color="#f59e0b" style="background: #f59e0b;" title="Amber"></button>
+                    <button type="button" class="accent-dot" data-color="#ef4444" style="background: #ef4444;" title="Coral"></button>
+                  </div>
+                </div>
+
+                <!-- Background Wallpaper Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Background</span>
+                  </div>
+                  <div class="prof-bg-thumbs" id="bgThumbnailsRow">
+                    <div class="prof-bg-thumb active" data-bg="/images/welcome-banner-art.jpg" style="background-image: url(\'/images/welcome-banner-art.jpg\');">
+                      <span class="theme-check-mark">&#10003;</span>
+                    </div>
+                    <div class="prof-bg-thumb" data-bg="linear-gradient(135deg, #0f0728 0%, #1a0933 100%)" style="background: linear-gradient(135deg, #0f0728 0%, #1a0933 100%);"></div>
+                    <div class="prof-bg-thumb" data-bg="linear-gradient(135deg, #2b102f 0%, #14081c 100%)" style="background: linear-gradient(135deg, #2b102f 0%, #14081c 100%);"></div>
+                    <div class="prof-bg-thumb" data-bg="linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%)" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);"></div>
+                    <button type="button" class="prof-bg-upload-btn" id="btnUploadCustomBg">+ Upload</button>
+                    <input type="file" id="bgFileInput" accept="image/*" style="display: none;">
+                  </div>
+                </div>
+
+                <!-- Chat Bubble Style Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Chat Bubble Style</span>
+                  </div>
+                  <div class="prof-bubble-styles">
+                    <div class="prof-bubble-option active" data-bubble="rounded">
+                      <div class="bubble-preview-sample rounded-sample">
+                        <span class="sample-bubble sender"></span>
+                        <span class="sample-bubble receiver"></span>
+                      </div>
+                      <span class="theme-card-title">Rounded</span>
+                    </div>
+                    <div class="prof-bubble-option" data-bubble="classic">
+                      <div class="bubble-preview-sample classic-sample">
+                        <span class="sample-bubble sender"></span>
+                        <span class="sample-bubble receiver"></span>
+                      </div>
+                      <span class="theme-card-title">Classic</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Font Size Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                    <span>Font Size</span>
+                  </div>
+                  <div class="prof-segmented-control" id="fontSizeControl">
+                    <button type="button" class="prof-segment-btn" data-size="small">Small</button>
+                    <button type="button" class="prof-segment-btn active" data-size="medium">Medium</button>
+                    <button type="button" class="prof-segment-btn" data-size="large">Large</button>
+                  </div>
+                </div>
+
+                <!-- App Language Card -->
+                <div class="prof-card">
+                  <div class="prof-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>App Language</span>
+                  </div>
+                  <div class="prof-select-wrap">
+                    <select id="selAppLanguage" class="prof-language-select">
+                      <option value="en">English</option>
+                      <option value="hi">Hindi</option>
+                      <option value="es">Spanish</option>
+                      <option value="fr">French</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             2. FRIENDS SECTION
+             ============================================== -->
+        <section id="friendsSection" style="display: none;">
+          <h2 style="margin: 0 0 4px; font-size: 22px;">Friends & Requests</h2>
+          <div class="sub" style="margin-bottom: 16px;">Search people, send requests, and manage your connections.</div>
+
+          <div id="friendsMsg" class="feedback-msg"></div>
+
+          <!-- Search Bar -->
+          <div style="margin-bottom: 18px;">
+            <label for="inputSearch" style="margin-top: 0;">Search People</label>
+            <input type="search" id="inputSearch" placeholder="Search by username or full name..." autocomplete="off">
+            <div id="searchResultsList" style="margin-top: 8px;"></div>
+          </div>
+
+          <!-- Incoming Requests Section -->
+          <div class="section-title">
+            <span>Incoming Requests</span>
+            <span id="incomingCount" class="badge-count">0</span>
+          </div>
+          <div id="incomingList"></div>
+
+          <!-- Sent Requests Section -->
+          <div class="section-title">
+            <span>Sent Requests</span>
+            <span id="outgoingCount" class="badge-count">0</span>
+          </div>
+          <div id="outgoingList"></div>
+
+          <!-- My Friends Section -->
+          <div class="section-title">
+            <span>My Friends</span>
+            <span id="friendsCount" class="badge-count">0</span>
+          </div>
+          <div id="friendsList"></div>
+        </section>
+
+        <!-- ==============================================
+             3. CHAT SECTION (Option below Friends)
+             ============================================== -->
+        <section id="chatSection" style="display: none;">
+          <!-- 3A: List of all ongoing chats & newly added friends -->
+          <div id="chatConversationsListView">
+            <h2 style="margin: 0 0 4px; font-size: 22px;">Messages</h2>
+            <div class="sub" style="margin-bottom: 18px;">Your ongoing chats and newly added friends.</div>
+            <div id="conversationsContainer"></div>
+          </div>
+
+          <!-- 3B: Active Conversation Screen (Exact Match to Mockup) -->
+          <div id="chatActiveConversationView" style="display: none;">
+            <div class="chat-active-card">
+              <!-- Chat Header (100% Identical to both.png) -->
+              <div class="chat-header">
+                <div class="chat-header-user">
+                  <button type="button" class="split-back-btn" id="btnBackToConversations" title="Back to Conversations">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                  </button>
+                  <div class="chat-avatar-wrap">
+                    <div class="chat-avatar" id="activeChatAvatar">
+                      <span>?</span>
+                    </div>
+                  </div>
+                  <div class="chat-user-meta">
+                    <div class="split-user-name-row">
+                      <span id="activeChatName" class="chat-name">lion</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="split-online-status">
+                      <span class="split-status-dot"></span>
+                      <span>Online</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chat-header-actions">
+                  <button type="button" class="chat-header-circle-btn" id="btnHeaderVoiceCall" title="Voice Call">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </button>
+                  <button type="button" class="chat-header-circle-btn" id="btnHeaderVideoCall" title="Video Call">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                  </button>
+                  <button type="button" class="chat-header-circle-btn" id="btnChatMoreOptions" title="More Options">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Message Stream Area -->
+              <div class="chat-messages-scroll" id="activeChatMessagesArea">
+                <div id="activeChatMessagesStream" class="chat-messages-stream"></div>
+              </div>
+
+              <!-- Sleek Floating Composer Bar (100% Identical to both.png) -->
+              <div class="chat-composer-wrap">
+                <!-- Emoji Popover -->
+                <div id="emojiPickerPopover" class="emoji-picker-popover" style="display: none;">
+                  <button type="button" class="emoji-chip" data-emoji="❤️">❤️</button>
+                  <button type="button" class="emoji-chip" data-emoji="😍">😍</button>
+                  <button type="button" class="emoji-chip" data-emoji="😂">😂</button>
+                  <button type="button" class="emoji-chip" data-emoji="🔥">🔥</button>
+                  <button type="button" class="emoji-chip" data-emoji="✨">✨</button>
+                  <button type="button" class="emoji-chip" data-emoji="👍">👍</button>
+                  <button type="button" class="emoji-chip" data-emoji="🎉">🎉</button>
+                  <button type="button" class="emoji-chip" data-emoji="🥰">🥰</button>
+                  <button type="button" class="emoji-chip" data-emoji="🥺">🥺</button>
+                  <button type="button" class="emoji-chip" data-emoji="💖">💖</button>
+                  <button type="button" class="emoji-chip" data-emoji="🌹">🌹</button>
+                  <button type="button" class="emoji-chip" data-emoji="💋">💋</button>
+                  <button type="button" class="emoji-chip" data-emoji="🥳">🥳</button>
+                  <button type="button" class="emoji-chip" data-emoji="👏">👏</button>
+                  <button type="button" class="emoji-chip" data-emoji="💯">💯</button>
+                  <button type="button" class="emoji-chip" data-emoji="✨ GIF">✨ GIF</button>
+                </div>
+
+                <input type="file" id="chatMediaFileInput" accept="image/*" style="display: none !important;" hidden>
+
+                <form id="simpleChatComposerForm" class="chat-composer-bar">
+                  <button type="button" class="composer-circle-btn" id="btnEmojiToggle" title="Insert emoji">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </button>
+
+                  <input type="text" id="simpleChatInput" class="composer-input-field" placeholder="Type a message..." autocomplete="off" maxlength="2000">
+
+                  <button type="button" class="composer-circle-btn" id="btnAttachMedia" title="Attach image or photo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+
+                  <button type="submit" id="btnSimpleChatSend" class="composer-send-btn" title="Send message">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3C: Outgoing Voice Call Screen (Exact Match to Mockup) -->
+          <div id="voiceCallActiveView" class="voice-call-card" style="display: none;">
+            <!-- Call Header -->
+            <div class="call-screen-header">
+              <div class="call-header-left">
+                <button type="button" class="chat-back-btn" id="btnCallBack">← Back</button>
+              </div>
+
+              <div class="call-header-center">
+                <div class="call-title-row">
+                  <span class="call-wave-icon" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                  <span class="call-title-text">Voice Call</span>
+                </div>
+                <div class="call-encrypted-sub">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>End-to-end encrypted</span>
+                </div>
+              </div>
+
+              <div class="call-header-right">
+                <div class="call-pill-timer" id="callDurationTimer">00:12:34</div>
+                <div class="call-pill-signal">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V4"/></svg>
+                  <span>Good</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Stage: Waveforms + Large Circular DP + Name -->
+            <div class="call-center-stage">
+              <div class="call-avatar-stage-wrap">
+                <!-- Left Audio Waveform -->
+                <div class="sound-wave-bars left" aria-hidden="true">
+                  <span class="bar b1"></span>
+                  <span class="bar b2"></span>
+                  <span class="bar b3"></span>
+                  <span class="bar b4"></span>
+                  <span class="bar b5"></span>
+                  <span class="bar b6"></span>
+                  <span class="bar b7"></span>
+                  <span class="bar b8"></span>
+                </div>
+
+                <!-- Main Large Avatar -->
+                <div class="call-large-avatar-wrap">
+                  <div class="call-large-avatar" id="callPartnerAvatar">
+                    <span>L</span>
+                  </div>
+                  <span class="call-online-dot"></span>
+                </div>
+
+                <!-- Right Audio Waveform -->
+                <div class="sound-wave-bars right" aria-hidden="true">
+                  <span class="bar b8"></span>
+                  <span class="bar b7"></span>
+                  <span class="bar b6"></span>
+                  <span class="bar b5"></span>
+                  <span class="bar b4"></span>
+                  <span class="bar b3"></span>
+                  <span class="bar b2"></span>
+                  <span class="bar b1"></span>
+                </div>
+              </div>
+
+              <div class="call-partner-name" id="callPartnerName">lion</div>
+
+              <div class="call-status-badge">
+                <span class="status-pulse-dot"></span>
+                <span id="callStatusLabel">Talking...</span>
+              </div>
+            </div>
+
+            <!-- Bottom Floating Call Control Dock -->
+            <div class="call-control-dock">
+              <div class="call-dock-item">
+                <button type="button" class="dock-btn" id="btnCallMute" title="Mute">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+                <span class="dock-label">Mute</span>
+              </div>
+
+              <div class="call-dock-item">
+                <button type="button" class="dock-btn" id="btnCallSpeaker" title="Speaker">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <span class="dock-label">Speaker</span>
+              </div>
+
+              <div class="call-dock-item end-call-item">
+                <button type="button" class="dock-btn end-call" id="btnCallEnd" title="End Call">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
+                </button>
+                <span class="dock-label end-label">End Call</span>
+              </div>
+
+              <div class="call-dock-item">
+                <button type="button" class="dock-btn" id="btnCallAdd" title="Add User">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </button>
+                <span class="dock-label">Add</span>
+              </div>
+
+              <div class="call-dock-item">
+                <button type="button" class="dock-btn" id="btnCallMore" title="More Options">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                </button>
+                <span class="dock-label">More</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D: Outgoing Video Call Screen (Exact Match to Mockup) -->
+          <div id="videoCallActiveView" class="video-call-card" style="display: none;">
+            <!-- Top Header: Back Button -->
+            <div class="video-call-header">
+              <button type="button" class="video-back-btn" id="btnVideoCallBack" title="Back to Chat">
+                <span>← Back</span>
+              </button>
+            </div>
+
+            <!-- Center Stage: 2 Large Side-by-Side Cards -->
+            <div class="video-call-main-stage">
+              <!-- Left Card: Self Video Feed ("You") -->
+              <div class="video-feed-card local">
+                <video id="localVideoFeed" class="video-stream-element" autoplay playsinline muted></video>
+                <div class="video-stream-fallback" id="localVideoFallback" style="display: none;">
+                  <div class="fallback-cam-off-icon">📷</div>
+                  <span>Camera Off</span>
+                </div>
+
+                <!-- Bottom Overlays -->
+                <div class="video-card-bottom-bar">
+                  <div class="video-user-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>You</span>
+                  </div>
+
+                  <button type="button" class="video-switch-cam-btn" id="btnSwitchCamera" title="Switch Camera">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Card: Remote Partner Stage / Remote Video Feed -->
+              <div class="video-feed-card remote">
+                <!-- Live remote video (shown when remote video stream is received) -->
+                <video id="remoteVideoFeed" class="video-stream-element remote" autoplay playsinline style="display: none;"></video>
+
+                <!-- Remote Calling State Display (Exact Match to Mockup) -->
+                <div class="video-partner-stage" id="videoPartnerStage">
+                  <!-- Floating Heart Left -->
+                  <span class="video-floating-heart left" aria-hidden="true">💖</span>
+
+                  <!-- Circular Avatar with Neon Gradient Glow Ring -->
+                  <div class="video-avatar-glow-wrap">
+                    <div class="video-avatar-inner" id="videoPartnerAvatar">
+                      <span>L</span>
+                    </div>
+                  </div>
+
+                  <!-- Floating Heart Right -->
+                  <span class="video-floating-heart right" aria-hidden="true">💖</span>
+
+                  <!-- Partner Details -->
+                  <div class="video-partner-name" id="videoPartnerName">lion</div>
+                  <div class="video-partner-handle" id="videoPartnerHandle">@lion</div>
+
+                  <!-- Call Status & Type -->
+                  <div class="video-call-status-label" id="videoCallStatus">Calling...</div>
+                  <div class="video-call-type-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                    <span>Video Call</span>
+                  </div>
+                </div>
+
+                <!-- Bottom-left Pill for Remote Partner Name when Video is Playing -->
+                <div class="video-user-pill remote-tag" id="videoRemoteTag" style="display: none;">
+                  <span id="videoRemoteTagName">lion</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Floating Dock -->
+            <div class="video-control-dock">
+              <!-- 1. Mute -->
+              <div class="video-dock-item">
+                <button type="button" class="video-dock-btn" id="btnVideoMute" title="Mute Microphone">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </button>
+                <span class="dock-label" id="videoMuteLabel">Mute</span>
+              </div>
+
+              <!-- 2. Camera Off -->
+              <div class="video-dock-item">
+                <button type="button" class="video-dock-btn" id="btnVideoCamToggle" title="Turn Camera Off">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 16 6 4V4l-6 4v1m-4-1V5a2 2 0 0 0-2-2H5m0 0a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
+                    <line x1="2" x2="22" y1="2" y2="22"/>
+                  </svg>
+                </button>
+                <span class="dock-label" id="videoCamLabel">Camera Off</span>
+              </div>
+
+              <!-- 3. Cancel / End Call -->
+              <div class="video-dock-item end-call-item">
+                <button type="button" class="video-dock-btn end-call" id="btnVideoEnd" title="Cancel Call">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                  </svg>
+                </button>
+                <span class="dock-label end-label" id="videoEndLabel">Cancel</span>
+              </div>
+
+              <!-- 4. Speaker -->
+              <div class="video-dock-item">
+                <button type="button" class="video-dock-btn" id="btnVideoSpeaker" title="Speaker">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+                <span class="dock-label">Speaker</span>
+              </div>
+
+              <!-- 5. More -->
+              <div class="video-dock-item">
+                <button type="button" class="video-dock-btn" id="btnVideoMore" title="More Options">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/>
+                  </svg>
+                </button>
+                <span class="dock-label">More</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3E: Incoming Voice / Video Call Screen (Exact Match to Mockup) -->
+          <div id="incomingCallView" class="incoming-call-card" style="display: none;">
+            <div class="incoming-center-stage">
+              <!-- Sound Waves + Circular Avatar -->
+              <div class="call-avatar-stage-wrap">
+                <!-- Left Audio Waveform -->
+                <div class="sound-wave-bars left" aria-hidden="true">
+                  <span class="bar b1"></span>
+                  <span class="bar b2"></span>
+                  <span class="bar b3"></span>
+                  <span class="bar b4"></span>
+                  <span class="bar b5"></span>
+                  <span class="bar b6"></span>
+                  <span class="bar b7"></span>
+                  <span class="bar b8"></span>
+                </div>
+
+                <!-- Main Large Avatar -->
+                <div class="incoming-large-avatar-wrap">
+                  <div class="call-large-avatar" id="incomingCallerAvatar">
+                    <span>L</span>
+                  </div>
+                </div>
+
+                <!-- Right Audio Waveform -->
+                <div class="sound-wave-bars right" aria-hidden="true">
+                  <span class="bar b8"></span>
+                  <span class="bar b7"></span>
+                  <span class="bar b6"></span>
+                  <span class="bar b5"></span>
+                  <span class="bar b4"></span>
+                  <span class="bar b3"></span>
+                  <span class="bar b2"></span>
+                  <span class="bar b1"></span>
+                </div>
+              </div>
+
+              <!-- Caller Names & Labels -->
+              <div class="incoming-caller-name" id="incomingCallerName">lion</div>
+              <div class="incoming-caller-handle" id="incomingCallerHandle">@lion</div>
+
+              <div class="incoming-call-title">Incoming Audio Call...</div>
+              <div class="incoming-call-sub" id="incomingCallSubText">lion is calling you 💖</div>
+
+              <!-- Decline & Accept Action Buttons -->
+              <div class="incoming-actions-row">
+                <div class="incoming-action-col">
+                  <button type="button" class="incoming-btn decline" id="btnIncomingDecline" title="Decline Call">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
+                  </button>
+                  <span class="incoming-action-label">Decline</span>
+                </div>
+
+                <div class="incoming-action-col">
+                  <button type="button" class="incoming-btn accept" id="btnIncomingAccept" title="Accept Call">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </button>
+                  <span class="incoming-action-label">Accept</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3F: Incoming Video Call Screen (Exact Match to Mockup) -->
+          <div id="videoIncomingCallView" class="video-incoming-card" style="display: none;">
+            <!-- Full-bleed Background Media & Gradient Overlay -->
+            <div class="video-inc-bg-media">
+              <img id="videoIncCallerBgImg" class="video-inc-bg-img" alt="Caller Video" style="display: none;">
+              <div class="video-inc-bg-placeholder" id="videoIncBgPlaceholder">
+                <span class="placeholder-avatar-initial" id="videoIncPlaceholderLetter">L</span>
+              </div>
+              <div class="video-inc-overlay-gradient"></div>
+            </div>
+
+            <!-- Top Header: Back Button -->
+            <div class="video-inc-header">
+              <button type="button" class="video-inc-back-btn" id="btnVideoIncBack" title="Back">
+                <span>← Back</span>
+              </button>
+            </div>
+
+            <!-- Bottom Floating PiP: "You" (Self Camera Feed Preview) -->
+            <div class="video-inc-pip-wrap" id="videoIncPipWrap">
+              <video id="videoIncLocalPip" autoplay playsinline muted class="video-inc-pip-element"></video>
+              <div class="video-inc-pip-fallback" id="videoIncLocalPipFallback" style="display: none;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <span class="video-inc-pip-label">You</span>
+            </div>
+
+            <!-- Bottom Center Content: Name + Status + Action Buttons -->
+            <div class="video-inc-center-bottom">
+              <div class="video-inc-caller-name" id="videoIncCallerName">lion</div>
+              <div class="video-inc-subtitle" id="videoIncSubtitle">Incoming Video Call...</div>
+
+              <div class="video-inc-buttons-row">
+                <!-- 1. Message Button -->
+                <div class="video-inc-btn-col">
+                  <button type="button" class="video-inc-btn message" id="btnVideoIncMessage" title="Send Message">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                      <circle cx="9" cy="10" r="1" fill="currentColor"/>
+                      <circle cx="12" cy="10" r="1" fill="currentColor"/>
+                      <circle cx="15" cy="10" r="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <span class="video-inc-btn-label">Message</span>
+                </div>
+
+                <!-- 2. Decline Button -->
+                <div class="video-inc-btn-col">
+                  <button type="button" class="video-inc-btn decline" id="btnVideoIncDecline" title="Decline Video Call">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                    </svg>
+                  </button>
+                  <span class="video-inc-btn-label">Decline</span>
+                </div>
+
+                <!-- 3. Accept Button -->
+                <div class="video-inc-btn-col">
+                  <button type="button" class="video-inc-btn accept" id="btnVideoIncAccept" title="Accept Video Call">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                  </button>
+                  <span class="video-inc-btn-label">Accept</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3G: Active Connected Video Call Screen (Exact Match to Mockup) -->
+          <div id="videoCallConnectedView" class="video-connected-card" style="display: none;">
+            <!-- Background: Remote Partner Live Video Stream -->
+            <div class="video-connected-bg-media">
+              <video id="connectedRemoteVideoFeed" autoplay playsinline webkit-playsinline muted class="video-connected-bg-video"></video>
+              <div class="video-connected-bg-placeholder" id="connectedRemotePlaceholder" style="display: none;">
+                <img id="connectedRemotePosterImg" class="video-connected-poster-img" alt="Partner Video" style="display: none;">
+                <span class="connected-placeholder-letter" id="connectedPlaceholderLetter">L</span>
+              </div>
+              <div class="video-connected-overlay-gradient"></div>
+            </div>
+
+            <!-- Top Left Info: Partner Name, Signal & Call Duration Timer -->
+            <div class="video-connected-top-left">
+              <div class="video-connected-name-row">
+                <span class="video-connected-name" id="connectedPartnerName">lion</span>
+                <span class="video-connected-signal" title="Signal: Good">
+                  <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+                    <rect x="1" y="10" width="2.5" height="4" rx="1" fill="#22c55e"/>
+                    <rect x="5.5" y="7" width="2.5" height="7" rx="1" fill="#22c55e"/>
+                    <rect x="10" y="4" width="2.5" height="10" rx="1" fill="#22c55e"/>
+                    <rect x="14.5" y="1" width="2.5" height="13" rx="1" fill="#22c55e"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="video-connected-timer" id="connectedCallTimer">00:00:00</div>
+            </div>
+
+            <!-- Top Right Floating PiP: "You" (Live Self Video Stream) -->
+            <div class="video-connected-pip-wrap" id="connectedPipWrap" title="Your Camera Feed">
+              <video id="connectedLocalPipFeed" autoplay playsinline webkit-playsinline muted class="video-connected-pip-feed"></video>
+              <div class="video-connected-pip-fallback" id="connectedLocalPipFallback" style="display: none;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Bottom Floating Controls Bar (Center Dock + Right Actions) -->
+            <div class="video-connected-bottom-bar">
+              <div class="video-connected-bottom-spacer"></div>
+
+              <!-- Central Floating Dock: 6 Controls -->
+              <div class="video-connected-dock">
+                <!-- 1. Mute -->
+                <div class="connected-dock-item">
+                  <button type="button" class="connected-dock-btn" id="btnConnectedMute" title="Mute Microphone">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                      <line x1="12" y1="19" x2="12" y2="23"/>
+                      <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                  </button>
+                  <span class="connected-dock-label" id="connectedMuteLabel">Mute</span>
+                </div>
+
+                <!-- 2. Camera Off -->
+                <div class="connected-dock-item">
+                  <button type="button" class="connected-dock-btn" id="btnConnectedCamToggle" title="Turn Camera Off">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m16 16 6 4V4l-6 4v1m-4-1V5a2 2 0 0 0-2-2H5m0 0a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
+                      <line x1="2" x2="22" y1="2" y2="22"/>
+                    </svg>
+                  </button>
+                  <span class="connected-dock-label" id="connectedCamLabel">Camera Off</span>
+                </div>
+
+                <!-- 3. End Call (Big Red Button) -->
+                <div class="connected-dock-item end-item">
+                  <button type="button" class="connected-dock-btn end-call" id="btnConnectedEnd" title="End Call">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                    </svg>
+                  </button>
+                  <span class="connected-dock-label end-label">End Call</span>
+                </div>
+              </div>
+
+              <!-- Right Corner Actions: Chat & Fullscreen -->
+              <div class="video-connected-corner-actions">
+                <button type="button" class="corner-floating-btn" id="btnConnectedChat" title="In-Call Chat (Split View)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    <circle cx="9" cy="10" r="1" fill="currentColor"/>
+                    <circle cx="12" cy="10" r="1" fill="currentColor"/>
+                    <circle cx="15" cy="10" r="1" fill="currentColor"/>
+                  </svg>
+                </button>
+                <button type="button" class="corner-floating-btn" id="btnConnectedFullscreen" title="Toggle Fullscreen">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"/>
+                    <polyline points="9 21 3 21 3 15"/>
+                    <polyline points="21 15 21 21 15 21"/>
+                    <polyline points="3 9 3 3 9 3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3H: In-Call Split View: Chat + Video Call Together (Exact Match to both.png) -->
+          <div id="videoSplitCallView" class="video-split-card" style="display: none;">
+            <!-- Left Column: Active Chat Panel -->
+            <div class="split-chat-column">
+              <!-- Chat Header Matching both.png -->
+              <div class="split-chat-header">
+                <div class="split-header-left">
+                  <button type="button" class="split-back-btn" id="btnSplitChatBack" title="Back to Full Video">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                  </button>
+                  <div class="split-header-user">
+                    <div class="split-avatar-wrap">
+                      <div class="split-avatar" id="splitChatPartnerAvatar">
+                        <span>L</span>
+                      </div>
+                    </div>
+                    <div class="split-user-meta">
+                      <div class="split-user-name-row">
+                        <span class="split-partner-name" id="splitPartnerHeaderName">lion</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                      </div>
+                      <div class="split-online-status">
+                        <span class="split-status-dot"></span>
+                        <span>Online</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="split-header-actions">
+                  <button type="button" class="split-header-circle-btn" id="btnSplitVoiceCall" title="Voice Call">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="split-header-circle-btn active-call-btn" id="btnSplitVideoCall" title="Full Video Mode">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="split-header-circle-btn" id="btnSplitChatMore" title="Chat Options">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Message Stream Area Matching both.png -->
+              <div class="split-messages-scroll" id="splitMessagesScroll">
+                <div id="splitChatMessagesStream" class="split-messages-stream"></div>
+              </div>
+
+              <!-- Sleek Floating In-Call Composer Bar Matching both.png -->
+              <div class="split-composer-wrap">
+                <form id="splitChatComposerForm" class="split-composer-bar">
+                  <button type="button" class="split-composer-icon-btn" id="btnSplitEmojiToggle" title="Emoji">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                  </button>
+                  <input type="text" id="splitChatInput" class="split-composer-input" placeholder="Type a message..." autocomplete="off" maxlength="2000">
+                  <button type="button" class="split-composer-icon-btn" id="btnSplitAttachMedia" title="Attach media">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                    </svg>
+                  </button>
+                  <button type="submit" class="split-composer-send-btn" id="btnSplitChatSend" title="Send message">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Column: Dual Video Feeds & Call Dock Matching both.png (On Mobile: Floating PiP Window) -->
+            <div class="split-video-column" id="splitFloatingVideoColumn">
+              <button type="button" class="floating-pip-quick-end" id="btnFloatingQuickEnd" title="End Call">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                </svg>
+              </button>
+              <div class="split-video-feeds-container">
+                <!-- 1. Top Card: Partner's Video Feed -->
+                <div class="split-video-card partner-video-card">
+                  <video id="splitRemoteVideoFeed" autoplay playsinline webkit-playsinline muted class="split-video-feed"></video>
+                  <div class="split-video-placeholder" id="splitRemotePlaceholder" style="display: none;">
+                    <img id="splitRemotePosterImg" class="split-poster-img" alt="Partner Video" style="display: none;">
+                    <span class="split-placeholder-letter" id="splitPlaceholderLetter">L</span>
+                  </div>
+                  <!-- Bottom-Left Tag Pill: lion ıl -->
+                  <div class="split-video-tag-pill">
+                    <span class="split-tag-name" id="splitTagPartnerName">lion</span>
+                    <span class="split-tag-signal">
+                      <svg width="15" height="12" viewBox="0 0 18 14" fill="none">
+                        <rect x="1" y="10" width="2.5" height="4" rx="1" fill="#22c55e"/>
+                        <rect x="5.5" y="7" width="2.5" height="7" rx="1" fill="#22c55e"/>
+                        <rect x="10" y="4" width="2.5" height="10" rx="1" fill="#22c55e"/>
+                        <rect x="14.5" y="1" width="2.5" height="13" rx="1" fill="#22c55e"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <!-- Top-Right Expand Button -->
+                  <button type="button" class="split-card-expand-btn" id="btnSplitRemoteExpand" title="Full Screen Video">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><polyline points="21 15 21 21 15 21"/><polyline points="3 9 3 3 9 3"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- 2. Bottom Card: User's Selfie Video Feed -->
+                <div class="split-video-card local-video-card">
+                  <video id="splitLocalVideoFeed" autoplay playsinline webkit-playsinline muted class="split-video-feed local"></video>
+                  <div class="split-video-placeholder" id="splitLocalFallback" style="display: none;">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                  </div>
+                  <!-- Bottom-Left Tag Pill: You ıl -->
+                  <div class="split-video-tag-pill">
+                    <span class="split-tag-name">You</span>
+                    <span class="split-tag-signal">
+                      <svg width="15" height="12" viewBox="0 0 18 14" fill="none">
+                        <rect x="1" y="10" width="2.5" height="4" rx="1" fill="#22c55e"/>
+                        <rect x="5.5" y="7" width="2.5" height="7" rx="1" fill="#22c55e"/>
+                        <rect x="10" y="4" width="2.5" height="10" rx="1" fill="#22c55e"/>
+                        <rect x="14.5" y="1" width="2.5" height="13" rx="1" fill="#22c55e"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <!-- Top-Right Expand Button -->
+                  <button type="button" class="split-card-expand-btn" id="btnSplitLocalExpand" title="Full Screen Video">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><polyline points="21 15 21 21 15 21"/><polyline points="3 9 3 3 9 3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Floating Call Dock (Matching both.png - No 3 dots!) -->
+              <div class="split-call-dock">
+                <!-- 1. Mute -->
+                <button type="button" class="split-dock-btn" id="btnSplitMute" title="Mute Microphone">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </button>
+
+                <!-- 2. Camera Toggle -->
+                <button type="button" class="split-dock-btn" id="btnSplitCamToggle" title="Turn Camera Off">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                  </svg>
+                </button>
+
+                <!-- 3. End Call (Big Red Circle) -->
+                <button type="button" class="split-dock-btn end-call" id="btnSplitEnd" title="End Call">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                  </svg>
+                </button>
+
+                <!-- 5. Add User / Group -->
+                <button type="button" class="split-dock-btn" id="btnSplitAdd" title="Add User">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ==============================================
+         3. RIGHT ACTIVITY PANEL (Couple Activities on Chat)
+         ============================================== -->
+    <aside class="chat-activity-sidebar" id="chatActivityPanel" style="display: none;" aria-label="Couple Activities">
+      <div class="activity-card" id="actWatchMovie">
+        <div class="activity-left">
+          <div class="activity-icon-badge movie">
+            <span>🎬</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Watch Movie</span>
+            <span class="activity-sub">Watch together</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+
+      <div class="activity-card" id="actPlayGame">
+        <div class="activity-left">
+          <div class="activity-icon-badge game">
+            <span>🎮</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Play Game</span>
+            <span class="activity-sub">Play together</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+
+      <div class="activity-card" id="actListenMusic">
+        <div class="activity-left">
+          <div class="activity-icon-badge music">
+            <span>🎵</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Listen Music</span>
+            <span class="activity-sub">Be in sync</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+
+      <div class="activity-card" id="actDrawTogether">
+        <div class="activity-left">
+          <div class="activity-icon-badge draw">
+            <span>📝</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Draw Together</span>
+            <span class="activity-sub">Share creativity</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+
+      <div class="activity-card" id="actShareLocation">
+        <div class="activity-left">
+          <div class="activity-icon-badge location">
+            <span>📍</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Share Location</span>
+            <span class="activity-sub">Stay connected</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+
+      <div class="activity-card" id="actSharePhotos">
+        <div class="activity-left">
+          <div class="activity-icon-badge photos">
+            <span>🖼️</span>
+          </div>
+          <div class="activity-info">
+            <span class="activity-title">Share Photos</span>
+            <span class="activity-sub">Share memories</span>
+          </div>
+        </div>
+        <span class="activity-arrow">›</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Remote Audio Stream Player for WebRTC Calls -->
+  <audio id="remoteVoiceAudio" autoplay playsinline style="display: none;"></audio>
+
+  <!-- Shared App JS & Main logic -->
+  <script src="/js/app.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
